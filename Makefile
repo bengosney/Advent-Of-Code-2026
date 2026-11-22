@@ -95,7 +95,7 @@ mypy: $(ALLDAYS) | $(VENV)/.synced ## Type check all days
 	$(BIN)/mypy --check-untyped-defs $^
 
 pytest: $(VENV)/.synced ## Run all tests once
-	$(BIN)/pytest src/*.py
+	$(BIN)/pytest src/*.py || [ $$? -eq 5 ] # exit code 5 means no tests collected yet
 
 test: $(VENV)/.synced pytest.ini ## Watch and test all days
 	$(PTW) src/day_*.py
