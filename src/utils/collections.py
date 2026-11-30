@@ -1,23 +1,20 @@
 # Standard Library
 from collections.abc import Callable
-from typing import Self, TypeVar
-
-K = TypeVar("K")
-T = TypeVar("T")
 
 
 class CachingDict[K, T](dict[K, T]):
-    cache_factory: Callable[[K], T]
+    """A dict that builds missing values from their key with `cache_factory`."""
 
-    def __init__(self: Self, cache_factory: Callable[[K], T]) -> None:
+    def __init__(self, cache_factory: Callable[[K], T]) -> None:
+        super().__init__()
         self.cache_factory = cache_factory
-        super(dict).__init__()
 
-    def __missing__(self: Self, __key: K) -> T:
-        self.__setitem__(__key, self.cache_factory(__key))
-        return self[__key]
+    def __missing__(self, key: K) -> T:
+        self[key] = value = self.cache_factory(key)
+        return value
 
 
 def test_caching_dict() -> None:
     test_dict = CachingDict[str, str](lambda key: f"{key}-{key}")
     assert test_dict["test"] == "test-test"
+    assert dict(test_dict) == {"test": "test-test"}
