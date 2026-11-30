@@ -19,7 +19,6 @@ dependencies = [
 ]
 optional-dependencies.dev = [
   "black",
-  "cogapp",
   "icecream",
   "mypy",
   "pip-tools",

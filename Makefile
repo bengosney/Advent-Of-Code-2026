@@ -85,9 +85,6 @@ inputs: $(ALLINPUTS) ## Download inputs for every day with a solution file
 src/day_%.py:
 	cp template.py.template $@
 
-src/aoc.py: $(ALLDAYS) | $(VENV)/.synced
-	$(BIN)/cog -cr $@
-
 pytest.ini: # this is a hack, otherwise ptw will try to read toml and fail
 	touch $@
 
@@ -105,7 +102,7 @@ day_%: $(VENV)/.synced src/day_%.py inputs/day_%.txt pytest.ini ## Set up a day 
 
 today: day_$(CURRENT_DAY) ## Set up today and start the test watcher
 
-cli: src/aoc.py $(VENV)/.synced ## Install the advent-of-code CLI
+cli: $(VENV)/.synced ## Install the advent-of-code CLI
 	$(UV) pip install --python $(BIN)/python -e .
 
 report/day_%.html: src/day_%.py inputs/day_%.txt | $(VENV)/.synced
