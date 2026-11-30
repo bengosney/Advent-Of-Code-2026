@@ -1,20 +1,12 @@
 # Standard Library
-import os
-from collections.abc import Iterable
+from pathlib import Path
+
+INPUTS = Path(__file__).parents[2] / "inputs"
 
 
 def read_input(day: str) -> str:
-    file = os.path.splitext(os.path.basename(day))[0]
-    with open(os.path.join(os.path.dirname(__file__), "..", "..", "inputs", f"{file}.txt")) as f:
-        return f.read().rstrip().rstrip("\n\r")
-
-
-def input_to_ints(input: str) -> list[int]:
-    return [int(x) for x in input.splitlines()]
-
-
-def ints_to_input(ints: Iterable[int]) -> str:
-    return "\n".join([str(x) for x in ints])
+    """Read the input for a day, given its name (`day_01`) or solution file path (`__file__`)."""
+    return (INPUTS / f"{Path(day).stem}.txt").read_text().rstrip()
 
 
 ALPHABET = {
@@ -53,7 +45,7 @@ def ocr(input: dict[tuple[int, int], str]) -> str:
             char += "\n"
         chars += ALPHABET[char.strip()]
 
-    return "".join(chars).strip()
+    return chars.strip()
 
 
 # --- tests
@@ -61,16 +53,6 @@ def ocr(input: dict[tuple[int, int], str]) -> str:
 
 def test_read_input():
     assert read_input("day_00.py") == "123\n456\n012"
-
-
-def test_input_to_ints():
-    test_input = read_input("day_00.py")
-    assert input_to_ints(test_input) == [123, 456, 12]
-
-
-def test_ints_to_input():
-    ints = [123, 456, 12]
-    assert ints_to_input(ints) == "123\n456\n12"
 
 
 def test_ocr_letters():
