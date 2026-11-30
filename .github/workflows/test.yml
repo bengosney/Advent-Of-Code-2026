@@ -17,5 +17,36 @@ jobs:
         enable-cache: true
         cache-dependency-glob: requirements*.txt
 
+    - name: Restore puzzle inputs
+      uses: actions/cache/restore@v4
+      with:
+        path: inputs/day_*.txt
+        key: aoc-inputs-${{ github.run_id }}
+        restore-keys: aoc-inputs-
+
+    - name: Download puzzle inputs
+      id: download
+      env:
+        AOC_SESSION: ${{ secrets.AOC_SESSION }}
+      run: |
+        if [ -z "$AOC_SESSION" ]; then
+          echo "::warning::AOC_SESSION secret not available, skipping input download (real-input tests will be skipped)"
+          exit 0
+        fi
+        echo "::add-mask::$AOC_SESSION"
+        printf 'session=%s' "$AOC_SESSION" > cookies.txt
+        before=$(ls inputs/day_*.txt 2>/dev/null | wc -l)
+        make inputs
+        rm -f cookies.txt
+        after=$(ls inputs/day_*.txt 2>/dev/null | wc -l)
+        [ "$after" -gt "$before" ] && echo "downloaded=true" >> "$GITHUB_OUTPUT" || true
+
+    - name: Save puzzle inputs
+      if: steps.download.outputs.downloaded == 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: inputs/day_*.txt
+        key: aoc-inputs-${{ github.run_id }}
+
     - name: Run tests
       run: make pytest
