@@ -1,20 +1,4 @@
 pull_request_rules:
-- name: Automatic approve on Sourcery AI PR
-  conditions:
-  - author~=^sourcery.*$
-  - check-success=test
-  actions:
-    review:
-      type: APPROVE
-
-- name: Automatic merge on approval of Sourcery AI PR
-  conditions:
-  - author~=^sourcery.*$
-  - check-success=test
-  actions:
-    merge:
-      method: merge
-
 - name: Automatic approve my PR
   conditions:
   - author~=^bengosney$
