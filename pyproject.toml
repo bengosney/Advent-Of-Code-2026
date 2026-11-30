@@ -18,25 +18,16 @@ dependencies = [
   "typer",
 ]
 optional-dependencies.dev = [
-  "black",
-  "icecream",
   "mypy",
-  "pip-tools",
   "pre-commit",
-  "pytest-skip-slow",
   "pytest-testmon",
   "pytest-watch",
   "ruff",
   "specialist",
-  "uv",
 ]
 urls.homepage = "https://github.com/bengosney/Advent-Of-Code-2026"
 urls.repository = "https://github.com/bengosney/Advent-Of-Code-2026"
 scripts.advent-of-code = "aoc:app"
-
-[tool.black]
-target-version = [ "py314" ]
-line-length = 128
 
 [tool.ruff]
 target-version = "py314"
