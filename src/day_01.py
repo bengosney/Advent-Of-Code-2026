@@ -4,15 +4,18 @@ from math import prod
 from utils import no_input_skip, read_input
 
 
-def part_1(puzzle: str) -> int:
+def get_counts(puzzle: str) -> list[int]:
     numbers = map(int, puzzle.splitlines())
-    counts = [v for v, _ in Counter(numbers).most_common(3)]
+    return [v for v, _ in Counter(numbers).most_common()]
+
+
+def part_1(puzzle: str) -> int:
+    counts = get_counts(puzzle)
     return prod(list(counts)[:3])
 
 
 def part_2(puzzle: str) -> int:
-    numbers = map(int, puzzle.splitlines())
-    counts = [v for v, _ in Counter(numbers).most_common()]
+    counts = get_counts(puzzle)
     return prod(list(counts)[-3:])
 
 
