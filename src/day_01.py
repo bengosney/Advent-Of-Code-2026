@@ -11,7 +11,9 @@ def part_1(puzzle: str) -> int:
 
 
 def part_2(puzzle: str) -> int:
-    pass
+    numbers = map(int, puzzle.splitlines())
+    counts = [v for v, _ in Counter(numbers).most_common()]
+    return prod(list(counts)[-3:])
 
 
 # -- Tests
@@ -46,9 +48,9 @@ def test_part_1() -> None:
     assert part_1(test_input) == 186276
 
 
-# def test_part_2() -> None:
-#     test_input = get_example_input()
-#     assert part_2(test_input) is not None
+def test_part_2() -> None:
+    test_input = get_example_input()
+    assert part_2(test_input) == 193050
 
 
 @no_input_skip
@@ -57,10 +59,10 @@ def test_part_1_real() -> None:
     assert part_1(real_input) == 39288496
 
 
-# @no_input_skip
-# def test_part_2_real() -> None:
-#     real_input = read_input(__file__)
-#     assert part_2(real_input) is not None
+@no_input_skip
+def test_part_2_real() -> None:
+    real_input = read_input(__file__)
+    assert part_2(real_input) == 102181716
 
 
 # -- Main
