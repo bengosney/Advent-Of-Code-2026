@@ -1,5 +1,7 @@
 from collections import deque
 
+import pytest
+
 from utils import no_input_skip, read_input
 
 WAYPOINTS = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
@@ -28,24 +30,30 @@ def part_2(puzzle: str) -> int:
 # -- Tests
 
 
-def get_example_input() -> list[tuple[str, int]]:
-    return [
-        ("obbvb", 16),
-        ("roygbv", 11),
-        ("vbgyor", 30),
-        ("vvvvvv", 35),
-    ]
+EXAMPLES_PART_1 = [
+    ("obbvb", 16),
+    ("roygbv", 11),
+    ("vbgyor", 30),
+    ("vvvvvv", 35),
+]
 
 
-def test_part_1() -> None:
-    for program, result in get_example_input():
-        print(f"program: {program}")
-        assert part_1(program) == result
+@pytest.mark.parametrize("program, expected", EXAMPLES_PART_1)
+def test_part_1(program: str, expected: int) -> None:
+    assert part_1(program) == expected
 
 
-# def test_part_2() -> None:
-#     test_input = get_example_input()
-#     assert part_2(test_input) is not None
+EXAMPLES_PART_2: list[tuple[str, int]] = [
+    ("rybryb", 32),
+    ("vrvbvg", 33),
+    ("groovyyoyo", 55),
+    ("roygbvroygbvroygbv", 103),
+]
+
+
+@pytest.mark.parametrize("program, expected", EXAMPLES_PART_2)
+def test_part_2(program: str, expected: int) -> None:
+    assert part_2(program) == expected
 
 
 @no_input_skip
