@@ -23,8 +23,34 @@ def part_1(puzzle: str) -> int:
     return distance
 
 
+def distance_to(waypoints: deque[str], step: str) -> int:
+    distance = 0
+    last_distance = 0
+    while waypoints[0] != step or distance == last_distance:
+        waypoints.rotate(-1)
+        distance += 1
+    waypoints.rotate(distance)
+
+    return distance
+
+
 def part_2(puzzle: str) -> int:
-    pass
+    waypoints = get_waypoints()
+    program = list(puzzle)
+    new_program = ""
+    for _ in range(len(program)):
+        left = set(program)
+        best = ""
+        best_d = 0
+        for step in left:
+            d = distance_to(waypoints, step)
+            if d > best_d:
+                best = step
+                best_d = d
+        program.remove(best)
+        new_program += best
+
+    return part_1(new_program)
 
 
 # -- Tests
