@@ -2,7 +2,7 @@ from collections import defaultdict
 
 import pytest
 
-from utils import no_input_skip, read_input  # noqa: F401
+from utils import no_input_skip, read_input
 
 
 def parse_grid(puzzle: str) -> tuple[defaultdict[tuple[int, int], str], int, int]:
@@ -56,15 +56,27 @@ def test_part_1(forest, expected) -> None:
     assert part_1(forest) == expected
 
 
-# def test_part_2() -> None:
-#     test_input = get_example_input()
-#     assert part_2(test_input) is not None
+EXAMPLES_PART_2 = [
+    ("#...#\n.....\n.....\n.....\n#...#", 1),
+    (".#...\n....#\n.....\n#....\n...#.", 1),
+    ("..#..\n.....\n#...#\n.....\n..#..", 1),
+    ("....#..\n.......\n#......\n.......\n......#\n.......\n..#....", 1),
+    ("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#", 6),
+    ("..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..", 6),
+    ("#.###\n.##.#\n##.##\n.#.#.\n.##.#", 5),
+    ("#######\n#######\n#######\n#######\n#######\n#######\n#######", 196),
+]
 
 
-# @no_input_skip
-# def test_part_1_real() -> None:
-#     real_input = read_input(__file__)
-#     assert part_1(real_input) is not None
+@pytest.mark.parametrize("forest, expected", EXAMPLES_PART_2)
+def test_part_2(forest, expected) -> None:
+    assert part_2(forest) == expected
+
+
+@no_input_skip
+def test_part_1_real() -> None:
+    real_input = read_input(__file__)
+    assert part_1(real_input) == 380
 
 
 # @no_input_skip
