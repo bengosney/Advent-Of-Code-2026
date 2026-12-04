@@ -1,4 +1,6 @@
-from utils import read_input, no_input_skip  # noqa: F401
+import pytest
+
+from utils import no_input_skip, read_input  # noqa: F401
 
 
 def part_1(puzzle: str) -> int:
@@ -12,19 +14,24 @@ def part_2(puzzle: str) -> int:
 # -- Tests
 
 
-def get_example_input() -> str:
-    return """
-    """
+EXAMPLES_PART_1 = [
+    ("", None),
+]
 
 
-def test_part_1() -> None:
-    test_input = get_example_input()
-    assert part_1(test_input) is not None
+@pytest.mark.parametrize("puzzle, expected", EXAMPLES_PART_1)
+def test_part_1(puzzle, expected) -> None:
+    assert part_1(puzzle) == expected
 
 
-# def test_part_2() -> None:
-#     test_input = get_example_input()
-#     assert part_2(test_input) is not None
+# EXAMPLES_PART_2 = [
+#     ("", None),
+# ]
+
+
+# @pytest.mark.parametrize("puzzle, expected", EXAMPLES_PART_2)
+# def test_part_2(puzzle, expected) -> None:
+#     assert part_2(puzzle) == expected
 
 
 # @no_input_skip
