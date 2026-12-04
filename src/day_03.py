@@ -9,8 +9,8 @@ def parse_grid(puzzle: str) -> tuple[defaultdict[tuple[int, int], str], int, int
     forest = defaultdict(lambda: ".")
     max_x = 0
     max_y = 0
-    for x, line in enumerate(puzzle.splitlines()):
-        for y, c in enumerate(line):
+    for y, line in enumerate(puzzle.splitlines()):
+        for x, c in enumerate(line):
             forest[(x, y)] = c
             max_y = max(max_y, y)
         max_x = max(max_x, x)
@@ -32,7 +32,20 @@ def part_1(puzzle: str) -> int:
 
 
 def part_2(puzzle: str) -> int:
-    pass
+    forest, max_x, max_y = parse_grid(puzzle)
+    squares = 0
+    for y in range(max_y):
+        for x in range(max_x):
+            for i in range(1, max_x + 1):
+                for j in range(i):
+                    a = (x, y)
+                    b = (x + (i - j), y + j)
+                    c = (x - j, y + (i - j))
+                    d = (x + (i - (j * 2)), y + i)
+                    if forest[a] == "#" and forest[b] == "#" and forest[c] == "#" and forest[d] == "#":
+                        squares += 1
+
+    return squares
 
 
 # -- Tests
@@ -82,7 +95,7 @@ def test_part_1_real() -> None:
 # @no_input_skip
 # def test_part_2_real() -> None:
 #     real_input = read_input(__file__)
-#     assert part_2(real_input) is not None
+#     assert part_2(real_input) == 1980
 
 
 # -- Main
