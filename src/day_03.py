@@ -92,10 +92,10 @@ def test_part_1_real() -> None:
     assert part_1(real_input) == 380
 
 
-# @no_input_skip
-# def test_part_2_real() -> None:
-#     real_input = read_input(__file__)
-#     assert part_2(real_input) == 1980
+@no_input_skip
+def test_part_2_real() -> None:
+    real_input = read_input(__file__)
+    assert part_2(real_input) == 1980
 
 
 # -- Main
