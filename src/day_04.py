@@ -37,7 +37,8 @@ def part_1(puzzle: str) -> int:
 
 
 def part_2(puzzle: str) -> int:
-    pass
+    barcode = "".join(puzzle.splitlines())
+    return shortest_repeat(barcode)
 
 
 # -- Tests
@@ -63,26 +64,16 @@ def test_shortest_repeat():
     assert shortest_repeat("rgbrg") == 3
 
 
-# EXAMPLES_PART_2 = [
-#     ("", None),
-# ]
-
-
-# @pytest.mark.parametrize("puzzle, expected", EXAMPLES_PART_2)
-# def test_part_2(puzzle, expected) -> None:
-#     assert part_2(puzzle) == expected
-
-
 @no_input_skip
 def test_part_1_real() -> None:
     real_input = read_input(__file__)
     assert part_1(real_input) == 8019
 
 
-# @no_input_skip
-# def test_part_2_real() -> None:
-#     real_input = read_input(__file__)
-#     assert part_2(real_input) is not None
+@no_input_skip
+def test_part_2_real() -> None:
+    real_input = read_input(__file__)
+    assert part_2(real_input) == 1561
 
 
 # -- Main
