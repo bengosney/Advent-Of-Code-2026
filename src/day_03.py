@@ -1,0 +1,75 @@
+from collections import defaultdict
+
+from utils import no_input_skip, read_input  # noqa: F401
+
+
+def parse_grid(puzzle: str) -> tuple[defaultdict[tuple[int, int], str], int, int]:
+    forest = defaultdict(lambda: ".")
+    max_x = 0
+    max_y = 0
+    for x, line in enumerate(puzzle.splitlines()):
+        for y, c in enumerate(line):
+            forest[(x, y)] = c
+            max_y = max(max_y, y)
+        max_x = max(max_x, x)
+
+    return forest, max_x, max_y
+
+
+def part_1(puzzle: str) -> int:
+    forest, max_x, max_y = parse_grid(puzzle)
+    squares = 0
+    for x in range(max_x):
+        for y in range(max_y):
+            if forest[(x, y)] == "#":
+                for i in range(1, max_x + 1):
+                    if forest[(x + i, y)] == "#" and forest[(x, y + i)] == "#" and forest[(x + i, y + i)] == "#":
+                        squares += 1
+
+    return squares
+
+
+def part_2(puzzle: str) -> int:
+    pass
+
+
+# -- Tests
+
+
+def get_example_input() -> str:
+    return """#.###
+.##.#
+##.##
+.#.#.
+.##.#"""
+
+
+def test_part_1() -> None:
+    test_input = get_example_input()
+    assert part_1(test_input) == 1
+
+
+# def test_part_2() -> None:
+#     test_input = get_example_input()
+#     assert part_2(test_input) is not None
+
+
+# @no_input_skip
+# def test_part_1_real() -> None:
+#     real_input = read_input(__file__)
+#     assert part_1(real_input) is not None
+
+
+# @no_input_skip
+# def test_part_2_real() -> None:
+#     real_input = read_input(__file__)
+#     assert part_2(real_input) is not None
+
+
+# -- Main
+
+if __name__ == "__main__":
+    real_input = read_input(__file__)
+
+    print(f"Part1: {part_1(real_input)}")
+    print(f"Part2: {part_2(real_input)}")
