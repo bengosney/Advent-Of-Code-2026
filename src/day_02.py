@@ -4,7 +4,7 @@ import pytest
 
 from utils import no_input_skip, read_input
 
-WAYPOINTS = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
+WAYPOINTS = "roygbv"
 
 
 def get_waypoints() -> deque[str]:
