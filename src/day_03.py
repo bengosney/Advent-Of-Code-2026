@@ -1,5 +1,7 @@
 from collections import defaultdict
 
+import pytest
+
 from utils import no_input_skip, read_input  # noqa: F401
 
 
@@ -35,18 +37,23 @@ def part_2(puzzle: str) -> int:
 
 # -- Tests
 
+EXAMPLES_PART_1 = [
+    ("#...#\n.....\n.....\n.....\n#...#", 1),
+    (".#..#\n.....\n.....\n.#..#\n.....", 1),
+    (".....\n.....\n.##..\n.##..\n.....", 1),
+    ("#.###\n.##.#\n##.##\n.#.#.\n.##.#", 1),
+    ("#..#\n.##.\n.##.\n#..#", 2),
+    ("#...#\n.....\n..#.#\n.....\n#.#.#", 2),
+    ("#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#", 2),
+    (".##..\n.##.#\n.....\n#.##.\n..##.", 2),
+    ("#.#.#\n.....\n#.#.#\n.....\n#.#.#", 5),
+    ("#####\n#####\n#####\n#####\n#####", 30),
+]
 
-def get_example_input() -> str:
-    return """#.###
-.##.#
-##.##
-.#.#.
-.##.#"""
 
-
-def test_part_1() -> None:
-    test_input = get_example_input()
-    assert part_1(test_input) == 1
+@pytest.mark.parametrize("forest, expected", EXAMPLES_PART_1)
+def test_part_1(forest, expected) -> None:
+    assert part_1(forest) == expected
 
 
 # def test_part_2() -> None:
