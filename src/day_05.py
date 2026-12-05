@@ -1,38 +1,9 @@
-import re
 from collections.abc import Iterable
-from dataclasses import dataclass, field
 from itertools import permutations
 
 import pytest
 
-from utils import no_input_skip, read_input
-
-
-class NoMatchError(LookupError):
-    def __init__(self, string: str) -> None:
-        super().__init__(f"{string!r} has not matched a pattern")
-
-
-@dataclass
-class RegexIn:
-    string: str
-    match: re.Match[str] | None = field(default=None, compare=False, repr=False)
-
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, str):
-            other = re.compile(other)
-        if not isinstance(other, re.Pattern):
-            return NotImplemented
-        self.match = other.fullmatch(self.string)
-        return self.match is not None
-
-    def __getitem__(self, group: int | str) -> str:
-        if self.match is None:
-            raise NoMatchError(self.string)
-        return self.match[group]
-
-    def __hash__(self) -> int:
-        return hash(self.string)
+from utils import RegexIn, no_input_skip, read_input
 
 
 def run(buttons: Iterable[str]) -> int:
