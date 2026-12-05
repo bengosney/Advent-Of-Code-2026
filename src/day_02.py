@@ -1,4 +1,4 @@
-from collections import deque
+from collections import Counter, deque
 
 import pytest
 
@@ -35,11 +35,10 @@ def distance_to(waypoints: deque[str], step: str) -> int:
 
 
 def part_2(puzzle: str) -> int:
-    sort_order = WAYPOINTS[0] + WAYPOINTS[:0:-1]
-    program = list(puzzle)
-    new_program = "".join(sorted(list(program), key=sort_order.index))
+    counts = Counter(puzzle)
+    program = "".join(c * counts[c] for c in WAYPOINTS[0] + WAYPOINTS[:0:-1])
 
-    return part_1(new_program)
+    return part_1(program)
 
 
 # -- Tests
