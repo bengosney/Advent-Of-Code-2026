@@ -35,20 +35,9 @@ def distance_to(waypoints: deque[str], step: str) -> int:
 
 
 def part_2(puzzle: str) -> int:
-    waypoints = get_waypoints()
+    sort_order = WAYPOINTS[0] + WAYPOINTS[:0:-1]
     program = list(puzzle)
-    new_program = ""
-    for _ in range(len(program)):
-        left = set(program)
-        best = ""
-        best_d = 0
-        for step in left:
-            d = distance_to(waypoints, step)
-            if d > best_d:
-                best = step
-                best_d = d
-        program.remove(best)
-        new_program += best
+    new_program = "".join(sorted(list(program), key=sort_order.index))
 
     return part_1(new_program)
 
