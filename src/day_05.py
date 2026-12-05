@@ -1,3 +1,4 @@
+from collections import deque
 from collections.abc import Iterable
 from itertools import product
 
@@ -6,8 +7,14 @@ import pytest
 from utils import RegexIn, no_input_skip, read_input
 
 
-def run(buttons: Iterable[str]) -> int:
-    display: int = 0
+class HitLimitError(Exception):
+    def __init__(self, display: int) -> None:
+        self.display = display
+
+
+def run(buttons: Iterable[str], limit: int | None = None, inital_display: int = 0) -> int:
+    display: int = inital_display
+    last_display: int = display
     for button in buttons:
         match RegexIn(button):
             case r"\d+" as d:
@@ -25,8 +32,11 @@ def run(buttons: Iterable[str]) -> int:
                 display = int(f"{display:o}")
             case r"bksp" as d:
                 display = int(f"{display}"[:-1] or "0")
+        if limit and len(str(display)) > limit:
+            raise HitLimitError(last_display)
+        last_display = display
 
-    return display
+    return last_display
 
 
 def part_1(puzzle: str) -> int:
@@ -40,7 +50,20 @@ def part_1(puzzle: str) -> int:
 
 
 def part_2(puzzle: str) -> int:
-    pass
+    buttons = f"{puzzle}".replace("[", "").replace("]", "").split(" ")
+    seen = {0}
+    queue = deque([0])
+    while queue:
+        display = queue.popleft()
+        for button in buttons:
+            try:
+                new = run((button,), 4, display)
+            except HitLimitError:
+                continue
+            if new not in seen:
+                seen.add(new)
+                queue.append(new)
+    return sum(seen)
 
 
 # -- Tests
@@ -86,14 +109,14 @@ def test_buttons(buttons, result):
     assert run(buttons) == result
 
 
-# EXAMPLES_PART_2 = [
-#     ("", None),
-# ]
+EXAMPLES_PART_2 = [
+    ("[9] [*9] [/2] [1->9] [oct] [bksp]", 35332647),
+]
 
 
-# @pytest.mark.parametrize("puzzle, expected", EXAMPLES_PART_2)
-# def test_part_2(puzzle, expected) -> None:
-#     assert part_2(puzzle) == expected
+@pytest.mark.parametrize("puzzle, expected", EXAMPLES_PART_2)
+def test_part_2(puzzle, expected) -> None:
+    assert part_2(puzzle) == expected
 
 
 @no_input_skip
@@ -102,10 +125,10 @@ def test_part_1_real() -> None:
     assert part_1(real_input) == 22118
 
 
-# @no_input_skip
-# def test_part_2_real() -> None:
-#     real_input = read_input(__file__)
-#     assert part_2(real_input) is not None
+@no_input_skip
+def test_part_2_real() -> None:
+    real_input = read_input(__file__)
+    assert part_2(real_input) == 43595896
 
 
 # -- Main
