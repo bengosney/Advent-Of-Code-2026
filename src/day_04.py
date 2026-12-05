@@ -12,14 +12,9 @@ def count_instructions(barcode: str) -> int:
 
 
 def shortest_repeat(line: str) -> int:
-    for i in range(1, len(line) + 1):
-        chunks = list(chunk_string(line, i))
-        mapped = [[chunk[i] for chunk in chunks if i < len(chunk)] for i in range(max(map(len, chunks)))]
-        for m in mapped:
-            if len(set(m) - set("?")) > 1:
-                break
-        else:
-            return i
+    for p in range(1, len(line) + 1):
+        if all(len(set(line[j::p]) - {"?"}) <= 1 for j in range(p)):
+            return p
     return len(line)
 
 
