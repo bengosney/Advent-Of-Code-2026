@@ -3,22 +3,19 @@ import pytest
 from utils import no_input_skip, read_input
 
 
-def parse_grid(puzzle: str) -> tuple[set[tuple[int, int]], int, int]:
+def parse_grid(puzzle: str) -> set[tuple[int, int]]:
     forest = set()
-    max_x = 0
-    max_y = 0
     for y, line in enumerate(puzzle.splitlines()):
         for x, c in enumerate(line):
             if c == "#":
                 forest.add((x, y))
-                max_x = max(max_x, x)
-                max_y = max(max_y, y)
 
-    return forest, max_x, max_y
+    return forest
 
 
 def part_1(puzzle: str) -> int:
-    forest, max_x, _ = parse_grid(puzzle)
+    forest = parse_grid(puzzle)
+    max_x = max(x for x, _ in forest)
     squares = 0
     for x, y in forest:
         for i in range(1, max_x + 1):
@@ -29,7 +26,7 @@ def part_1(puzzle: str) -> int:
 
 
 def part_2(puzzle: str) -> int:
-    forest, _, _ = parse_grid(puzzle)
+    forest = parse_grid(puzzle)
     squares = 0
 
     for ax, ay in forest:
