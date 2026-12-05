@@ -1,5 +1,5 @@
 from collections.abc import Iterable
-from itertools import permutations
+from itertools import product
 
 import pytest
 
@@ -30,10 +30,10 @@ def run(buttons: Iterable[str]) -> int:
 
 
 def part_1(puzzle: str) -> int:
-    buttons = f"{puzzle} {puzzle} {puzzle}".replace("[", "").replace("]", "").split(" ")
+    buttons = f"{puzzle}".replace("[", "").replace("]", "").split(" ")
     results = set()
     for i in range(1, 4):
-        for combo in permutations(buttons, i):
+        for combo in product(buttons, repeat=i):
             results.add(run(combo))
 
     return sum(results)
