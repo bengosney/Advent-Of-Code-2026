@@ -36,14 +36,14 @@ def part_2(puzzle: str) -> int:
     squares = 0
     for y in range(max_y):
         for x in range(max_x):
-            for i in range(1, max_x + 1):
-                for j in range(i):
-                    a = (x, y)
-                    b = (x + (i - j), y + j)
-                    c = (x - j, y + (i - j))
-                    d = (x + (i - (j * 2)), y + i)
-                    if forest[a] == "#" and forest[b] == "#" and forest[c] == "#" and forest[d] == "#":
-                        squares += 1
+            if forest[(x, y)] == "#":
+                for i in range(1, max_x + 1):
+                    for j in range(i):
+                        b = (x + (i - j), y + j)
+                        c = (x - j, y + (i - j))
+                        d = (x + (i - (j * 2)), y + i)
+                        if forest[b] == "#" and forest[c] == "#" and forest[d] == "#":
+                            squares += 1
 
     return squares
 
