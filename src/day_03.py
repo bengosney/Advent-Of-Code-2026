@@ -29,16 +29,14 @@ def part_1(puzzle: str) -> int:
 
 
 def part_2(puzzle: str) -> int:
-    forest, max_x, _ = parse_grid(puzzle)
+    forest, _, _ = parse_grid(puzzle)
     squares = 0
 
-    for x, y in forest:
-        for i in range(1, max_x + 1):
-            for j in range(i):
-                b = (x + (i - j), y + j)
-                c = (x - j, y + (i - j))
-                d = (x + (i - (j * 2)), y + i)
-                if b in forest and c in forest and d in forest:
+    for ax, ay in forest:
+        for bx, by in forest:
+            dx, dy = bx - ax, by - ay
+            if dx > 0 and dy >= 0:
+                if (ax - dy, ay + dx) in forest and (bx - dy, by + dx) in forest:
                     squares += 1
 
     return squares
