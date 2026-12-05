@@ -7,19 +7,12 @@ from utils import no_input_skip, read_input
 WAYPOINTS = "roygbv"
 
 
-def get_waypoints() -> deque[str]:
-    return deque([c for c in WAYPOINTS])
-
-
 def part_1(puzzle: str) -> int:
-    waypoints = get_waypoints()
-    distance = 0
-    last_distance = 0
+    distance = last_idx = 0
     for step in puzzle:
-        while waypoints[0] != step or distance == last_distance:
-            waypoints.rotate(-1)
-            distance += 1
-        last_distance = distance
+        idx = WAYPOINTS.index(step)
+        distance += (idx - last_idx - 1) % len(WAYPOINTS) + 1
+        last_idx = idx
     return distance
 
 
