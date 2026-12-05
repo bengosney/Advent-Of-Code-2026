@@ -1,49 +1,45 @@
-from collections import defaultdict
-
 import pytest
 
 from utils import no_input_skip, read_input
 
 
-def parse_grid(puzzle: str) -> tuple[defaultdict[tuple[int, int], str], int, int]:
-    forest = defaultdict(lambda: ".")
+def parse_grid(puzzle: str) -> tuple[set[tuple[int, int]], int, int]:
+    forest = set()
     max_x = 0
     max_y = 0
     for y, line in enumerate(puzzle.splitlines()):
         for x, c in enumerate(line):
-            forest[(x, y)] = c
-            max_y = max(max_y, y)
-        max_x = max(max_x, x)
+            if c == "#":
+                forest.add((x, y))
+                max_x = max(max_x, x)
+                max_y = max(max_y, y)
 
     return forest, max_x, max_y
 
 
 def part_1(puzzle: str) -> int:
-    forest, max_x, max_y = parse_grid(puzzle)
+    forest, max_x, _ = parse_grid(puzzle)
     squares = 0
-    for x in range(max_x):
-        for y in range(max_y):
-            if forest[(x, y)] == "#":
-                for i in range(1, max_x + 1):
-                    if forest[(x + i, y)] == "#" and forest[(x, y + i)] == "#" and forest[(x + i, y + i)] == "#":
-                        squares += 1
+    for x, y in forest:
+        for i in range(1, max_x + 1):
+            if (x + i, y) in forest and (x, y + i) in forest and (x + i, y + i) in forest:
+                squares += 1
 
     return squares
 
 
 def part_2(puzzle: str) -> int:
-    forest, max_x, max_y = parse_grid(puzzle)
+    forest, max_x, _ = parse_grid(puzzle)
     squares = 0
-    for y in range(max_y):
-        for x in range(max_x):
-            if forest[(x, y)] == "#":
-                for i in range(1, max_x + 1):
-                    for j in range(i):
-                        b = (x + (i - j), y + j)
-                        c = (x - j, y + (i - j))
-                        d = (x + (i - (j * 2)), y + i)
-                        if forest[b] == "#" and forest[c] == "#" and forest[d] == "#":
-                            squares += 1
+
+    for x, y in forest:
+        for i in range(1, max_x + 1):
+            for j in range(i):
+                b = (x + (i - j), y + j)
+                c = (x - j, y + (i - j))
+                d = (x + (i - (j * 2)), y + i)
+                if b in forest and c in forest and d in forest:
+                    squares += 1
 
     return squares
 
