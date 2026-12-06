@@ -37,7 +37,14 @@ def part_1(puzzle: str) -> int:
     return inner.pop()
 
 
-def part_2(puzzle: str) -> int:
+ANCHORS: dict[int, tuple[int, int]] = {
+    1: (47, 30),
+    2: (29, 59),
+    3: (56, 35),
+}
+
+
+def part_2(puzzle: str, anchors: dict[int, tuple[int, int]] = ANCHORS, target: int = 2026) -> tuple[int, int]:
     pass
 
 
@@ -54,14 +61,14 @@ def test_part_1(puzzle, expected) -> None:
     assert part_1(puzzle) == expected
 
 
-# EXAMPLES_PART_2 = [
-#     ("", None),
-# ]
+EXAMPLES_PART_2 = [
+    ("7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3", {1: (11, 20), 2: (10, 22), 3: (12, 20)}, 7, (12, 22)),
+]
 
 
-# @pytest.mark.parametrize("puzzle, expected", EXAMPLES_PART_2)
-# def test_part_2(puzzle, expected) -> None:
-#     assert part_2(puzzle) == expected
+@pytest.mark.parametrize("puzzle, anchors, target, expected", EXAMPLES_PART_2)
+def test_part_2(puzzle, anchors, target, expected) -> None:
+    assert part_2(puzzle, anchors, target) == expected
 
 
 @no_input_skip
