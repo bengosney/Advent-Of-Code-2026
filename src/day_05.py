@@ -12,7 +12,7 @@ class HitLimitError(Exception):
         self.display = display
 
 
-def run(buttons: Iterable[str], limit: int | None = None, inital_display: int = 0) -> int:
+def run(buttons: Iterable[str], inital_display: int = 0) -> int:
     display: int = inital_display
     last_display: int = display
     for button in buttons:
@@ -29,8 +29,6 @@ def run(buttons: Iterable[str], limit: int | None = None, inital_display: int = 
                 display = int(f"{display:o}")
             case ["b", "k", "s", "p"] as d:
                 display = int(f"{display}"[:-1] or "0")
-        if limit and len(str(display)) > limit:
-            raise HitLimitError(last_display)
         last_display = display
 
     return last_display
@@ -53,11 +51,8 @@ def part_2(puzzle: str) -> int:
     while queue:
         display = queue.popleft()
         for button in buttons:
-            try:
-                new = run((button,), 4, display)
-            except HitLimitError:
-                continue
-            if new not in seen:
+            new = run((button,), display)
+            if new <= 9999 and new not in seen:
                 seen.add(new)
                 queue.append(new)
     return sum(seen)
