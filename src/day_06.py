@@ -4,8 +4,11 @@ import pytest
 
 from utils import no_input_skip, read_input
 
+Point = tuple[int, int]
+Lights = dict[int, set[int]]
 
-def parse(puzzle: str) -> defaultdict[int, set[int]]:
+
+def parse(puzzle: str) -> Lights:
     lights = defaultdict(set)
     for line in puzzle.splitlines():
         id, others = line.split("-")
@@ -14,7 +17,7 @@ def parse(puzzle: str) -> defaultdict[int, set[int]]:
         lights[id].update(others)
         for other in others:
             lights[other].add(id)
-    return lights
+    return dict(lights)
 
 
 def part_1(puzzle: str) -> int:
@@ -37,15 +40,69 @@ def part_1(puzzle: str) -> int:
     return inner.pop()
 
 
-ANCHORS: dict[int, tuple[int, int]] = {
+ANCHORS: dict[int, Point] = {
     1: (47, 30),
     2: (29, 59),
     3: (56, 35),
 }
 
+Grid = dict[int, Point]
 
-def part_2(puzzle: str, anchors: dict[int, tuple[int, int]] = ANCHORS, target: int = 2026) -> tuple[int, int]:
-    pass
+
+def fill(lights: Lights) -> Grid:
+    corner = next(id for id, others in lights.items() if len(others) == 2)
+    grid: Grid = {corner: (0, 0)}
+    at: dict[Point, int] = {(0, 0): corner}
+
+    def place(id: int, position: Point) -> None:
+        grid[id] = position
+        at[position] = id
+
+    x, current = 0, corner
+    while not (x > 0 and len(lights[current]) == 2):
+        current = next(o for o in lights[current] if o not in grid and len(lights[o]) < 4)
+        x += 1
+        place(current, (x, 0))
+    width = x + 1
+
+    y = 1
+    while any(o not in grid for o in lights[at[(0, y - 1)]]):
+        for x in range(width):
+            (below,) = [o for o in lights[at[(x, y - 1)]] if o not in grid]
+            place(below, (x, y))
+        y += 1
+
+    return grid
+
+
+ORIENTATIONS = [
+    lambda x, y: (x, y),
+    lambda x, y: (-y, x),
+    lambda x, y: (-x, -y),
+    lambda x, y: (y, -x),
+    lambda x, y: (-x, y),
+    lambda x, y: (x, -y),
+    lambda x, y: (y, x),
+    lambda x, y: (-y, -x),
+]
+
+
+def part_2(puzzle: str, anchors: dict[int, Point] = ANCHORS, target: int = 2026) -> Point:
+    lights = parse(puzzle)
+    grid = fill(lights)
+
+    for orient in ORIENTATIONS:
+        ox, oy = orient(*grid[1])
+        dx, dy = anchors[1][0] - ox, anchors[1][1] - oy
+
+        def place(id: int) -> Point:
+            x, y = orient(*grid[id])
+            return x + dx, y + dy
+
+        if all(place(id) == anchors[id] for id in anchors):
+            return place(target)
+
+    raise Exception("No orientation fits the anchors")  # noqa: TRY002, TRY003
 
 
 # -- Tests
