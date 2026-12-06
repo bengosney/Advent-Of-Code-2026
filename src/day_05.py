@@ -4,7 +4,7 @@ from itertools import product
 
 import pytest
 
-from utils import RegexIn, no_input_skip, read_input
+from utils import no_input_skip, read_input
 
 
 class HitLimitError(Exception):
@@ -16,21 +16,18 @@ def run(buttons: Iterable[str], limit: int | None = None, inital_display: int = 
     display: int = inital_display
     last_display: int = display
     for button in buttons:
-        match RegexIn(button):
-            case r"\d+" as d:
-                if display == 0:
-                    display = int(d[0])
-                else:
-                    display = int(f"{display}{d[0]}")
-            case r"\*(\d+)" as d:
-                display *= int(d[1])
-            case r"\/(\d+)" as d:
-                display = int(display / int(d[1]))
-            case r"(\d+)->(\d+)" as d:
-                display = int(str(display).replace(d[1], d[2]))
-            case r"oct" as d:
+        match list(button):
+            case [d]:
+                display = int(d) if display == 0 else int(f"{display}{d}")
+            case ["*", d]:
+                display *= int(d)
+            case ["/", d]:
+                display = int(display / int(d))
+            case [d1, "-", ">", d2]:
+                display = int(str(display).replace(d1, d2))
+            case ["o", "c", "t"]:
                 display = int(f"{display:o}")
-            case r"bksp" as d:
+            case ["b", "k", "s", "p"] as d:
                 display = int(f"{display}"[:-1] or "0")
         if limit and len(str(display)) > limit:
             raise HitLimitError(last_display)
