@@ -27,11 +27,14 @@ def part_1(puzzle: str) -> int:
 
 def part_2(puzzle: str) -> int:
     forest = parse_grid(puzzle)
+    trees = sorted(forest, key=lambda p: (p[1], p[0]))
     squares = 0
 
     for ax, ay in forest:
-        for bx, by in forest:
+        for bx, by in trees:
             dx, dy = bx - ax, by - ay
+            if dy > ax:
+                break
             if dx > 0 and dy >= 0:
                 if (ax - dy, ay + dx) in forest and (bx - dy, by + dx) in forest:
                     squares += 1
