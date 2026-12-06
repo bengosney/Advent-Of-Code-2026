@@ -1,5 +1,5 @@
 from collections import deque
-from collections.abc import Iterable
+from collections.abc import Callable
 from itertools import product
 
 import pytest
@@ -7,51 +7,47 @@ import pytest
 from utils import no_input_skip, read_input
 
 
-class HitLimitError(Exception):
-    def __init__(self, display: int) -> None:
-        self.display = display
-
-
-def run(buttons: Iterable[str], inital_display: int = 0) -> int:
-    display: int = inital_display
-    last_display: int = display
-    for button in buttons:
-        match list(button):
-            case [d]:
-                display = int(d) if display == 0 else int(f"{display}{d}")
-            case ["*", d]:
-                display *= int(d)
-            case ["/", d]:
-                display = int(display / int(d))
-            case [d1, "-", ">", d2]:
-                display = int(str(display).replace(d1, d2))
-            case ["o", "c", "t"]:
-                display = int(f"{display:o}")
-            case ["b", "k", "s", "p"] as d:
-                display = int(f"{display}"[:-1] or "0")
-        last_display = display
-
-    return last_display
+def make_button(button: str) -> Callable[[int], int]:
+    match list(button):
+        case [d]:
+            n = int(d)
+            return lambda display: display * 10 + n
+        case ["*", d]:
+            n = int(d)
+            return lambda display: display * n
+        case ["/", d]:
+            n = int(d)
+            return lambda display: display // n
+        case [d1, "-", ">", d2]:
+            return lambda display: int(str(display).replace(d1, d2))
+        case ["o", "c", "t"]:
+            return lambda display: int(f"{display:o}")
+        case ["b", "k", "s", "p"]:
+            return lambda display: display // 10
+    raise ValueError(f"Unknown button: {button!r}")  # noqa: TRY003
 
 
 def part_1(puzzle: str) -> int:
-    buttons = f"{puzzle}".replace("[", "").replace("]", "").split(" ")
+    buttons = [make_button(b) for b in f"{puzzle}".replace("[", "").replace("]", "").split(" ")]
     results = set()
     for i in range(1, 4):
         for combo in product(buttons, repeat=i):
-            results.add(run(combo))
+            display = 0
+            for button in combo:
+                display = button(display)
+            results.add(display)
 
     return sum(results)
 
 
 def part_2(puzzle: str) -> int:
-    buttons = f"{puzzle}".replace("[", "").replace("]", "").split(" ")
+    buttons = [make_button(b) for b in f"{puzzle}".replace("[", "").replace("]", "").split(" ")]
     seen = {0}
     queue = deque([0])
     while queue:
         display = queue.popleft()
         for button in buttons:
-            new = run((button,), display)
+            new = button(display)
             if new <= 9999 and new not in seen:
                 seen.add(new)
                 queue.append(new)
@@ -98,7 +94,10 @@ EXAMPLE_BUTTONS = [
 
 @pytest.mark.parametrize("buttons, result", EXAMPLE_BUTTONS)
 def test_buttons(buttons, result):
-    assert run(buttons) == result
+    display = 0
+    for button in buttons:
+        display = make_button(button)(display)
+    assert display == result
 
 
 EXAMPLES_PART_2 = [
